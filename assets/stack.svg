@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="RECT stack matrix">
+  <title>STACK MATRIX</title>
+  <defs>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .panel { animation: panelIn 0.8s ease-out; }
+      .p2 { animation-delay: 0.12s; }
+      .p3 { animation-delay: 0.24s; }
+      .p4 { animation-delay: 0.36s; }
+      .flow { stroke-dasharray: 8 10; animation: flow 1.6s linear infinite; }
+      .flow2 { animation-duration: 2.1s; }
+      .flow3 { animation-duration: 1.8s; }
+      .node { animation: nodePulse 2.2s ease-in-out infinite; }
+      .n2 { animation-delay: 0.4s; }
+      .n3 { animation-delay: 0.8s; }
+      .n4 { animation-delay: 1.2s; }
+      .scan { animation: scan 5.5s linear infinite; }
+      @keyframes panelIn {
+        from { opacity: 0.35; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes flow {
+        to { stroke-dashoffset: -36; }
+      }
+      @keyframes nodePulse {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+      @keyframes scan {
+        from { transform: translateY(0); }
+        to { transform: translateY(420px); }
+      }
+    </style>
+    <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff003c" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ff003c" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#ff003c" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="420" fill="#0d1117"/>
+  <rect x="10" y="10" width="1180" height="400" fill="none" stroke="#30363d"/>
+  <polyline points="10,40 10,10 40,10" fill="none" stroke="#ff003c" stroke-width="2"/>
+  <polyline points="1160,10 1190,10 1190,40" fill="none" stroke="#ff003c" stroke-width="2"/>
+  <polyline points="10,380 10,410 40,410" fill="none" stroke="#ff003c" stroke-width="2"/>
+  <polyline points="1160,410 1190,410 1190,380" fill="none" stroke="#ff003c" stroke-width="2"/>
+
+  <text class="mono" x="28" y="36" fill="#8b949e" font-size="11">STACK MAP  /  TELEMETRY</text>
+  <text class="mono" x="980" y="36" fill="#00ff66" font-size="11">4 NODES ONLINE</text>
+
+  <path class="flow" d="M300 168 H330" fill="none" stroke="#ff003c" stroke-width="1.4"/>
+  <path class="flow flow2" d="M590 168 H620" fill="none" stroke="#ff003c" stroke-width="1.4"/>
+  <path class="flow flow3" d="M880 168 H910" fill="none" stroke="#ff003c" stroke-width="1.4"/>
+  <path class="flow" d="M170 292 V322 H1030 V292" fill="none" stroke="#30363d" stroke-width="1.2"/>
+  <circle class="node" cx="315" cy="168" r="3.2" fill="#ff003c"/>
+  <circle class="node n2" cx="605" cy="168" r="3.2" fill="#ff003c"/>
+  <circle class="node n3" cx="895" cy="168" r="3.2" fill="#ff003c"/>
+  <circle class="node n4" cx="600" cy="322" r="3.2" fill="#00ff66"/>
+
+  <g class="panel">
+    <rect x="36" y="58" width="264" height="234" fill="#0d1117" stroke="#30363d"/>
+    <rect x="36" y="58" width="264" height="34" fill="#161b22"/>
+    <rect x="36" y="58" width="4" height="234" fill="#ff003c"/>
+    <text class="mono" x="52" y="80" fill="#e6edf3" font-size="12">OFFENSIVE / APPSEC</text>
+    <text class="mono" x="52" y="122" fill="#8b949e" font-size="12">01</text>
+    <text class="mono" x="84" y="122" fill="#e6edf3" font-size="14">Burp Suite</text>
+    <text class="mono" x="52" y="154" fill="#8b949e" font-size="12">02</text>
+    <text class="mono" x="84" y="154" fill="#e6edf3" font-size="14">Nuclei</text>
+    <text class="mono" x="52" y="186" fill="#8b949e" font-size="12">03</text>
+    <text class="mono" x="84" y="186" fill="#e6edf3" font-size="14">ffuf</text>
+    <text class="mono" x="52" y="218" fill="#8b949e" font-size="12">04</text>
+    <text class="mono" x="84" y="218" fill="#e6edf3" font-size="14">OWASP</text>
+    <text class="mono" x="52" y="266" fill="#ff003c" font-size="11">WEB / RCE / AUTH / API</text>
+  </g>
+
+  <g class="panel p2">
+    <rect x="330" y="58" width="260" height="234" fill="#0d1117" stroke="#30363d"/>
+    <rect x="330" y="58" width="260" height="34" fill="#161b22"/>
+    <rect x="330" y="58" width="4" height="234" fill="#ff003c"/>
+    <text class="mono" x="346" y="80" fill="#e6edf3" font-size="12">REVERSE / LOW-LEVEL</text>
+    <text class="mono" x="346" y="118" fill="#8b949e" font-size="12">01</text>
+    <text class="mono" x="378" y="118" fill="#e6edf3" font-size="14">IDA Pro</text>
+    <text class="mono" x="346" y="146" fill="#8b949e" font-size="12">02</text>
+    <text class="mono" x="378" y="146" fill="#e6edf3" font-size="14">Ghidra</text>
+    <text class="mono" x="346" y="174" fill="#8b949e" font-size="12">03</text>
+    <text class="mono" x="378" y="174" fill="#e6edf3" font-size="14">x64dbg</text>
+    <text class="mono" x="346" y="202" fill="#8b949e" font-size="12">04</text>
+    <text class="mono" x="378" y="202" fill="#e6edf3" font-size="14">Frida</text>
+    <text class="mono" x="346" y="230" fill="#8b949e" font-size="12">05</text>
+    <text class="mono" x="378" y="230" fill="#e6edf3" font-size="14">GDB</text>
+    <text class="mono" x="346" y="266" fill="#ff003c" font-size="11">PE / ELF / RUNTIME</text>
+  </g>
+
+  <g class="panel p3">
+    <rect x="620" y="58" width="260" height="234" fill="#0d1117" stroke="#30363d"/>
+    <rect x="620" y="58" width="260" height="34" fill="#161b22"/>
+    <rect x="620" y="58" width="4" height="234" fill="#ff003c"/>
+    <text class="mono" x="636" y="80" fill="#e6edf3" font-size="12">CODE / AUTOMATION</text>
+    <text class="mono" x="636" y="118" fill="#8b949e" font-size="12">01</text>
+    <text class="mono" x="668" y="118" fill="#e6edf3" font-size="14">Python</text>
+    <text class="mono" x="636" y="146" fill="#8b949e" font-size="12">02</text>
+    <text class="mono" x="668" y="146" fill="#e6edf3" font-size="14">Java</text>
+    <text class="mono" x="636" y="174" fill="#8b949e" font-size="12">03</text>
+    <text class="mono" x="668" y="174" fill="#e6edf3" font-size="14">JavaScript</text>
+    <text class="mono" x="636" y="202" fill="#8b949e" font-size="12">04</text>
+    <text class="mono" x="668" y="202" fill="#e6edf3" font-size="14">C++</text>
+    <text class="mono" x="636" y="230" fill="#8b949e" font-size="12">05</text>
+    <text class="mono" x="668" y="230" fill="#e6edf3" font-size="14">C#</text>
+    <text class="mono" x="636" y="266" fill="#ff003c" font-size="11">WEB / TOOLING</text>
+  </g>
+
+  <g class="panel p4">
+    <rect x="910" y="58" width="254" height="234" fill="#0d1117" stroke="#30363d"/>
+    <rect x="910" y="58" width="254" height="34" fill="#161b22"/>
+    <rect x="910" y="58" width="4" height="234" fill="#ff003c"/>
+    <text class="mono" x="926" y="80" fill="#e6edf3" font-size="12">INFRA</text>
+    <text class="mono" x="926" y="122" fill="#8b949e" font-size="12">01</text>
+    <text class="mono" x="958" y="122" fill="#e6edf3" font-size="14">Linux</text>
+    <text class="mono" x="926" y="154" fill="#8b949e" font-size="12">02</text>
+    <text class="mono" x="958" y="154" fill="#e6edf3" font-size="14">Docker</text>
+    <text class="mono" x="926" y="186" fill="#8b949e" font-size="12">03</text>
+    <text class="mono" x="958" y="186" fill="#e6edf3" font-size="14">CI/CD</text>
+    <text class="mono" x="926" y="218" fill="#8b949e" font-size="12">04</text>
+    <text class="mono" x="958" y="218" fill="#e6edf3" font-size="14">Git</text>
+    <text class="mono" x="926" y="266" fill="#ff003c" font-size="11">HOST / BUILD / SHIP</text>
+  </g>
+
+  <g class="mono" font-size="11" fill="#8b949e">
+    <text x="36" y="352">BUS</text>
+    <rect x="68" y="342" width="180" height="12" fill="none" stroke="#30363d"/>
+    <rect x="68" y="342" width="0" height="12" fill="#ff003c">
+      <animate attributeName="width" values="24;148;62;180;40" dur="4.8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="268" y="352">LOAD</text>
+    <rect x="308" y="342" width="180" height="12" fill="none" stroke="#30363d"/>
+    <rect x="308" y="342" width="0" height="12" fill="#00ff66">
+      <animate attributeName="width" values="80;40;160;70;110" dur="5.4s" repeatCount="indefinite"/>
+    </rect>
+    <text x="508" y="352">SYNC</text>
+    <text x="980" y="352" fill="#e6edf3">REV 1337.4</text>
+  </g>
+
+  <rect class="scan" x="10" y="-28" width="1180" height="28" fill="url(#scanGrad)"/>
+</svg>

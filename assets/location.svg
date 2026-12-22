@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="36" viewBox="0 0 520 36" role="img" aria-label="Russia / Bashkortostan Republic">
+  <title>Russia / Bashkortostan Republic</title>
+  <rect width="520" height="36" fill="#0d1117"/>
+  <g transform="translate(10,6)">
+    <path d="M12 1.5 C6.8 1.5 2.6 5.7 2.6 10.9 C2.6 17.8 12 24.5 12 24.5 C12 24.5 21.4 17.8 21.4 10.9 C21.4 5.7 17.2 1.5 12 1.5 Z" fill="none" stroke="#ff003c" stroke-width="1.6"/>
+    <circle cx="12" cy="10.8" r="3.1" fill="#ff003c"/>
+  </g>
+  <text x="40" y="23" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">Russia / Bashkortostan Republic</text>
+</svg>

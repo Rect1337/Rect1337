@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-label="RECT terminal session">
+  <title>rect@offsec</title>
+  <defs>
+    <clipPath id="cWho">
+      <rect x="180" y="86" width="62" height="22">
+        <set attributeName="width" to="0" begin="0s" fill="freeze"/>
+        <animate attributeName="width" from="0" to="62" begin="0.55s" dur="0.55s" fill="freeze"/>
+      </rect>
+    </clipPath>
+    <clipPath id="cCat">
+      <rect x="180" y="168" width="148" height="22">
+        <set attributeName="width" to="0" begin="0s" fill="freeze"/>
+        <animate attributeName="width" from="0" to="148" begin="2.15s" dur="1.05s" fill="freeze"/>
+      </rect>
+    </clipPath>
+    <clipPath id="cObj">
+      <rect x="180" y="318" width="156" height="22">
+        <set attributeName="width" to="0" begin="0s" fill="freeze"/>
+        <animate attributeName="width" from="0" to="156" begin="6.55s" dur="1.1s" fill="freeze"/>
+      </rect>
+    </clipPath>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .blink { animation: blink 1s steps(1, end) infinite; }
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="520" fill="#0d1117"/>
+  <rect x="16" y="16" width="1168" height="488" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1.4"/>
+  <rect x="16" y="16" width="1168" height="40" rx="8" fill="#161b22"/>
+  <rect x="16" y="44" width="1168" height="12" fill="#161b22"/>
+  <line x1="16" y1="56" x2="1184" y2="56" stroke="#30363d"/>
+
+  <rect x="34" y="30" width="10" height="10" fill="#30363d"/>
+  <rect x="50" y="30" width="10" height="10" fill="#30363d"/>
+  <rect x="66" y="30" width="10" height="10" fill="#ff003c"/>
+  <text class="mono" x="92" y="41" fill="#8b949e" font-size="12">rect@offsec: ~  --  tty1</text>
+  <text class="mono" x="1008" y="41" fill="#30363d" font-size="11">uid 1337</text>
+  <text class="mono" x="1088" y="41" fill="#30363d" font-size="11">80x24</text>
+
+  <g class="mono" font-size="14">
+    <text x="36" y="102" fill="#00ff66">rect@offsec</text>
+    <text x="132" y="102" fill="#8b949e">:</text>
+    <text x="140" y="102" fill="#39d0ff">~</text>
+    <text x="152" y="102" fill="#ff003c">#</text>
+    <text x="180" y="102" fill="#e6edf3" clip-path="url(#cWho)">whoami</text>
+    <rect x="180" y="90" width="9" height="16" fill="#e6edf3" opacity="0">
+      <animate attributeName="opacity" values="1;0;1;0;1" begin="0s" dur="0.55s" fill="freeze"/>
+      <animate attributeName="x" from="180" to="236" begin="0.55s" dur="0.55s" fill="freeze"/>
+      <animate attributeName="opacity" values="1;0;1" begin="0.55s" dur="0.6s" fill="freeze"/>
+      <set attributeName="opacity" to="0" begin="1.2s" fill="freeze"/>
+    </rect>
+
+    <g>
+      <set attributeName="opacity" to="0" begin="0s" fill="freeze"/>
+      <animate attributeName="opacity" from="0" to="1" begin="1.25s" dur="0.01s" fill="freeze"/>
+      <text x="36" y="128" fill="#8b949e">uid=1337(rect) gid=1337(offsec) groups=appsec,redteam,re</text>
+    </g>
+
+    <g>
+      <set attributeName="opacity" to="0" begin="0s" fill="freeze"/>
+      <animate attributeName="opacity" from="0" to="1" begin="1.85s" dur="0.01s" fill="freeze"/>
+      <text x="36" y="184" fill="#00ff66">rect@offsec</text>
+      <text x="132" y="184" fill="#8b949e">:</text>
+      <text x="140" y="184" fill="#39d0ff">~</text>
+      <text x="152" y="184" fill="#ff003c">#</text>
+    </g>
+    <text x="180" y="184" fill="#e6edf3" clip-path="url(#cCat)">cat /etc/scope</text>
+    <rect x="180" y="172" width="9" height="16" fill="#e6edf3" opacity="0">
+      <animate attributeName="opacity" values="1;0;1" begin="1.85s" dur="1s" repeatCount="2"/>
+      <animate attributeName="x" from="180" to="322" begin="2.15s" dur="1.05s" fill="freeze"/>
+      <set attributeName="opacity" to="0" begin="3.3s" fill="freeze"/>
+    </rect>
+
+    <g>
+      <set attributeName="opacity" to="0" begin="0s" fill="freeze"/>
+      <animate attributeName="opacity" from="0" to="1" begin="3.4s" dur="0.01s" fill="freeze"/>
+      <text x="36" y="212" fill="#ff003c">[web / appsec]</text>
+      <text x="214" y="212" fill="#e6edf3">http / api / authn-z / business logic</text>
+    </g>
+    <g>
+      <set attributeName="opacity" to="0" begin="0s" fill="freeze"/>
+      <animate attributeName="opacity" from="0" to="1" begin="3.75s" dur="0.01s" fill="freeze"/>
+      <text x="36" y="236" fill="#ff003c">[rce / exploit research]</text>
+      <text x="214" y="236" fill="#e6edf3">high-value findings, proof of impact</text>
+    </g>
+    <g>
+      <set attributeName="opacity" to="0" begin="0s" fill="freeze"/>
+      <animate attributeName="opacity" from="0" to="1" begin="4.1s" dur="0.01s" fill="freeze"/>
+      <text x="36" y="260" fill="#ff003c">[binary protocol re]</text>
+      <text x="214" y="260" fill="#e6edf3">pe / elf / firmware / custom wire formats</text>
+    </g>
+    <g>
+      <set attributeName="opacity" to="0" begin="0s" fill="freeze"/>
+      <animate attributeName="opacity" from="0" to="1" begin="4.45s" dur="0.01s" fill="freeze"/>
+      <text x="36" y="284" fill="#ff003c">[code / tooling]</text>
+      <text x="214" y="284" fill="#e6edf3">python / java / js / c++ / c#</text>
+    </g>
+
+    <g>
+      <set attributeName="opacity" to="0" begin="0s" fill="freeze"/>
+      <animate attributeName="opacity" from="0" to="1" begin="6.25s" dur="0.01s" fill="freeze"/>
+      <text x="36" y="334" fill="#00ff66">rect@offsec</text>
+      <text x="132" y="334" fill="#8b949e">:</text>
+      <text x="140" y="334" fill="#39d0ff">~</text>
+      <text x="152" y="334" fill="#ff003c">#</text>
+    </g>
+    <text x="180" y="334" fill="#e6edf3" clip-path="url(#cObj)">objdump / focus</text>
+    <rect x="180" y="322" width="9" height="16" fill="#e6edf3" opacity="0">
+      <animate attributeName="opacity" values="1;0;1" begin="6.25s" dur="1s" repeatCount="2"/>
+      <animate attributeName="x" from="180" to="330" begin="6.55s" dur="1.1s" fill="freeze"/>
+      <set attributeName="opacity" to="0" begin="7.75s" fill="freeze"/>
+    </rect>
+
+    <g>
+      <set attributeName="opacity" to="0" begin="0s" fill="freeze"/>
+      <animate attributeName="opacity" from="0" to="1" begin="7.9s" dur="0.01s" fill="freeze"/>
+      <text x="36" y="362" fill="#8b949e">focus.0  web attack surface and auth boundaries</text>
+    </g>
+    <g>
+      <set attributeName="opacity" to="0" begin="0s" fill="freeze"/>
+      <animate attributeName="opacity" from="0" to="1" begin="8.25s" dur="0.01s" fill="freeze"/>
+      <text x="36" y="386" fill="#8b949e">focus.1  rce and high-value exploit research</text>
+    </g>
+    <g>
+      <set attributeName="opacity" to="0" begin="0s" fill="freeze"/>
+      <animate attributeName="opacity" from="0" to="1" begin="8.6s" dur="0.01s" fill="freeze"/>
+      <text x="36" y="410" fill="#8b949e">focus.2  reverse engineering of binaries and protocols</text>
+    </g>
+    <g>
+      <set attributeName="opacity" to="0" begin="0s" fill="freeze"/>
+      <animate attributeName="opacity" from="0" to="1" begin="8.95s" dur="0.01s" fill="freeze"/>
+      <text x="36" y="434" fill="#8b949e">focus.3  report, reproduce, harden</text>
+    </g>
+
+    <g>
+      <set attributeName="opacity" to="0" begin="0s" fill="freeze"/>
+      <animate attributeName="opacity" from="0" to="1" begin="9.4s" dur="0.01s" fill="freeze"/>
+      <text x="36" y="474" fill="#00ff66">rect@offsec</text>
+      <text x="132" y="474" fill="#8b949e">:</text>
+      <text x="140" y="474" fill="#39d0ff">~</text>
+      <text x="152" y="474" fill="#ff003c">#</text>
+      <rect class="blink" x="180" y="462" width="9" height="16" fill="#e6edf3"/>
+    </g>
+  </g>
+</svg>

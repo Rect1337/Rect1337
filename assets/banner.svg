@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="RECT banner">
+  <title>RECT</title>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#30363d" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="scan" width="3" height="4" patternUnits="userSpaceOnUse">
+      <rect width="3" height="1.15" fill="#000000" opacity="0.28"/>
+    </pattern>
+    <linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d1117" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0d1117" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff003c" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ff003c" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ff003c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="radarSweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff003c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ff003c" stop-opacity="0.55"/>
+    </linearGradient>
+    <clipPath id="hexClipL">
+      <rect x="18" y="36" width="168" height="248"/>
+    </clipPath>
+    <clipPath id="hexClipR">
+      <rect x="1014" y="36" width="168" height="248"/>
+    </clipPath>
+    <clipPath id="subClip">
+      <rect x="268" y="214" width="680" height="28">
+        <set attributeName="width" to="0" begin="0s" fill="freeze"/>
+        <animate attributeName="width" from="0" to="680" begin="1.15s" dur="2.6s" fill="freeze"/>
+      </rect>
+    </clipPath>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .gridPulse { animation: gridPulse 6s ease-in-out infinite; }
+      .scanMove { animation: scanMove 7.5s linear infinite; }
+      .beamMove { animation: beamMove 4.8s linear infinite; }
+      .hexL { animation: hexUp 16s linear infinite; }
+      .hexR { animation: hexDown 18s linear infinite; }
+      .glitchR { animation: glitchR 3.4s steps(2, end) infinite; }
+      .glitchC { animation: glitchC 3.4s steps(2, end) infinite; }
+      .flicker { animation: flicker 5.2s linear infinite; }
+      .hudDraw { animation: hudDraw 1.4s ease-out both; }
+      .radarSpin { transform-origin: 1048px 168px; animation: radarSpin 4.2s linear infinite; }
+      .pulseDot { animation: pulseDot 1.8s ease-in-out infinite; }
+      .telBlink { animation: telBlink 2.4s steps(2, end) infinite; }
+      .subCaret { animation: caret 0.9s steps(1, end) infinite; }
+      .pawSqueeze { transform-origin: 0px 10px; animation: pawSqueeze 1.7s ease-in-out infinite; }
+      .toeA { animation: toeInA 1.7s ease-in-out infinite; }
+      .toeB { animation: toeInB 1.7s ease-in-out infinite; }
+      .toeC { animation: toeInC 1.7s ease-in-out infinite; }
+      .toeD { animation: toeInD 1.7s ease-in-out infinite; }
+      @keyframes gridPulse {
+        0%, 100% { opacity: 0.28; }
+        50% { opacity: 0.48; }
+      }
+      @keyframes scanMove {
+        from { transform: translateY(0); }
+        to { transform: translateY(4px); }
+      }
+      @keyframes beamMove {
+        from { transform: translateY(-40px); }
+        to { transform: translateY(340px); }
+      }
+      @keyframes hexUp {
+        from { transform: translateY(0); }
+        to { transform: translateY(-280px); }
+      }
+      @keyframes hexDown {
+        from { transform: translateY(-280px); }
+        to { transform: translateY(0); }
+      }
+      @keyframes glitchR {
+        0%, 82%, 100% { transform: translate(-2px, 0); opacity: 0.7; }
+        84% { transform: translate(-6px, 1px); opacity: 0.95; }
+        86% { transform: translate(3px, -1px); opacity: 0.85; }
+        88% { transform: translate(-4px, 0); opacity: 0.95; }
+        90% { transform: translate(-2px, 0); opacity: 0.7; }
+      }
+      @keyframes glitchC {
+        0%, 82%, 100% { transform: translate(2px, 0); opacity: 0.55; }
+        84% { transform: translate(6px, -1px); opacity: 0.9; }
+        86% { transform: translate(-3px, 1px); opacity: 0.75; }
+        88% { transform: translate(4px, 0); opacity: 0.9; }
+        90% { transform: translate(2px, 0); opacity: 0.55; }
+      }
+      @keyframes flicker {
+        0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+        19%, 21% { opacity: 0.35; }
+        54%, 56% { opacity: 0.55; }
+      }
+      @keyframes hudDraw {
+        from { stroke-dashoffset: 90; opacity: 0; }
+        to { stroke-dashoffset: 0; opacity: 1; }
+      }
+      @keyframes radarSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes pulseDot {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 1; }
+      }
+      @keyframes telBlink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0.25; }
+      }
+      @keyframes caret {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes pawSqueeze {
+        0%, 100% { transform: scale(1); }
+        42% { transform: scale(0.78); }
+        58% { transform: scale(0.78); }
+      }
+      @keyframes toeInA {
+        0%, 100% { transform: translate(0, 0); }
+        42%, 58% { transform: translate(4px, 5px); }
+      }
+      @keyframes toeInB {
+        0%, 100% { transform: translate(0, 0); }
+        42%, 58% { transform: translate(1px, 6px); }
+      }
+      @keyframes toeInC {
+        0%, 100% { transform: translate(0, 0); }
+        42%, 58% { transform: translate(-1px, 6px); }
+      }
+      @keyframes toeInD {
+        0%, 100% { transform: translate(0, 0); }
+        42%, 58% { transform: translate(-4px, 5px); }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="320" fill="#0d1117"/>
+  <rect class="gridPulse" width="1200" height="320" fill="url(#grid)"/>
+
+  <g clip-path="url(#hexClipL)" opacity="0.38">
+    <g class="hexL mono" fill="#8b949e" font-size="11">
+      <text x="28" y="52">0x7fff4a21c0  MOV</text>
+      <text x="28" y="72">0x7fff4a21c8  XOR</text>
+      <text x="28" y="92">0x7fff4a21d0  JMP</text>
+      <text x="28" y="112">0x7fff4a21d4  NOP</text>
+      <text x="28" y="132">0x7fff4a21d5  NOP</text>
+      <text x="28" y="152">0x7fff4a21d6  TEST</text>
+      <text x="28" y="172">0x7fff4a21d8  JZ</text>
+      <text x="28" y="192">0x7fff4a21e0  CALL</text>
+      <text x="28" y="212">0x7fff4a21e8  RET</text>
+      <text x="28" y="232">0x7fff4a21f0  PUSH</text>
+      <text x="28" y="252">0x7fff4a21f8  POP</text>
+      <text x="28" y="272">0x7fff4a2200  CMP</text>
+      <text x="28" y="292">0x7fff4a2208  LEA</text>
+      <text x="28" y="312">0x7fff4a2210  INT3</text>
+      <text x="28" y="332">0x7fff4a2218  MOV</text>
+      <text x="28" y="352">0x7fff4a2220  XOR</text>
+      <text x="28" y="372">0x7fff4a2228  JMP</text>
+      <text x="28" y="392">0x7fff4a222c  NOP</text>
+      <text x="28" y="412">0x7fff4a222d  TEST</text>
+      <text x="28" y="432">0x7fff4a2230  JZ</text>
+      <text x="28" y="452">0x7fff4a2238  CALL</text>
+      <text x="28" y="472">0x7fff4a2240  RET</text>
+      <text x="28" y="492">0x7fff4a2248  PUSH</text>
+      <text x="28" y="512">0x7fff4a2250  POP</text>
+      <text x="28" y="532">0x7fff4a2258  CMP</text>
+      <text x="28" y="552">0x7fff4a2260  LEA</text>
+      <text x="28" y="572">0x7fff4a2268  INT3</text>
+    </g>
+  </g>
+
+  <g clip-path="url(#hexClipR)" opacity="0.32">
+    <g class="hexR mono" fill="#8b949e" font-size="11">
+      <text x="1024" y="52">RET  0x7ffe12aa00</text>
+      <text x="1024" y="72">NOP  0x7ffe12aa01</text>
+      <text x="1024" y="92">JMP  0x7ffe12aa08</text>
+      <text x="1024" y="112">MOV  0x7ffe12aa10</text>
+      <text x="1024" y="132">XOR  0x7ffe12aa18</text>
+      <text x="1024" y="152">CMP  0x7ffe12aa20</text>
+      <text x="1024" y="172">JZ   0x7ffe12aa24</text>
+      <text x="1024" y="192">CALL 0x7ffe12aa30</text>
+      <text x="1024" y="212">PUSH 0x7ffe12aa38</text>
+      <text x="1024" y="232">POP  0x7ffe12aa40</text>
+      <text x="1024" y="252">LEA  0x7ffe12aa48</text>
+      <text x="1024" y="272">TEST 0x7ffe12aa50</text>
+      <text x="1024" y="292">INT3 0x7ffe12aa51</text>
+      <text x="1024" y="312">RET  0x7ffe12aa58</text>
+      <text x="1024" y="332">RET  0x7ffe12aa60</text>
+      <text x="1024" y="352">NOP  0x7ffe12aa61</text>
+      <text x="1024" y="372">JMP  0x7ffe12aa68</text>
+      <text x="1024" y="392">MOV  0x7ffe12aa70</text>
+      <text x="1024" y="412">XOR  0x7ffe12aa78</text>
+      <text x="1024" y="432">CMP  0x7ffe12aa80</text>
+      <text x="1024" y="452">JZ   0x7ffe12aa84</text>
+      <text x="1024" y="472">CALL 0x7ffe12aa90</text>
+      <text x="1024" y="492">PUSH 0x7ffe12aa98</text>
+      <text x="1024" y="512">POP  0x7ffe12aaa0</text>
+      <text x="1024" y="532">LEA  0x7ffe12aaa8</text>
+      <text x="1024" y="552">TEST 0x7ffe12aab0</text>
+      <text x="1024" y="572">INT3 0x7ffe12aab1</text>
+    </g>
+  </g>
+
+  <rect x="186" y="0" width="90" height="320" fill="url(#fadeL)" opacity="0.85"/>
+  <rect x="924" y="0" width="90" height="320" fill="url(#fadeL)" transform="translate(1938,0) scale(-1,1)" opacity="0.85"/>
+
+  <g class="scanMove">
+    <rect x="0" y="-4" width="1200" height="328" fill="url(#scan)"/>
+  </g>
+  <rect class="beamMove" x="0" y="0" width="1200" height="36" fill="url(#beam)"/>
+
+  <rect x="10" y="10" width="1180" height="300" fill="none" stroke="#30363d" stroke-width="1"/>
+  <polyline class="hudDraw" points="10,46 10,10 46,10" fill="none" stroke="#ff003c" stroke-width="2" stroke-dasharray="90"/>
+  <polyline class="hudDraw" points="1154,10 1190,10 1190,46" fill="none" stroke="#ff003c" stroke-width="2" stroke-dasharray="90"/>
+  <polyline class="hudDraw" points="10,274 10,310 46,310" fill="none" stroke="#ff003c" stroke-width="2" stroke-dasharray="90"/>
+  <polyline class="hudDraw" points="1154,310 1190,310 1190,274" fill="none" stroke="#ff003c" stroke-width="2" stroke-dasharray="90"/>
+
+  <rect x="11" y="11" width="1178" height="28" fill="#0d1117"/>
+  <rect x="11" y="286" width="1178" height="23" fill="#0d1117"/>
+  <line x1="10" y1="40" x2="1190" y2="40" stroke="#30363d" stroke-width="1"/>
+  <line x1="10" y1="286" x2="1190" y2="286" stroke="#30363d" stroke-width="1"/>
+
+  <g class="mono" font-size="10" fill="#8b949e">
+    <text x="28" y="28">NODE://RECT</text>
+    <text x="168" y="28">BUS 0x7F</text>
+    <text class="telBlink" x="248" y="28" fill="#00ff66">LINK UP</text>
+    <text x="1048" y="28">TTY0</text>
+    <text x="1092" y="28" fill="#ff003c">REC</text>
+    <text x="28" y="302">RIP 0x7fff4a21c0</text>
+    <text x="168" y="302">ARCH x86_64</text>
+    <text x="268" y="302">MODE AUTHORIZED</text>
+    <text x="980" y="302">SIG 1337</text>
+    <text x="1068" y="302">CRC OK</text>
+  </g>
+
+  <polyline points="10,46 10,10 46,10" fill="none" stroke="#ff003c" stroke-width="2"/>
+  <polyline points="1154,10 1190,10 1190,46" fill="none" stroke="#ff003c" stroke-width="2"/>
+  <polyline points="10,274 10,310 46,310" fill="none" stroke="#ff003c" stroke-width="2"/>
+  <polyline points="1154,310 1190,310 1190,274" fill="none" stroke="#ff003c" stroke-width="2"/>
+
+  <g transform="translate(1048,168)">
+    <circle r="62" fill="none" stroke="#30363d" stroke-width="1"/>
+    <circle r="42" fill="none" stroke="#30363d" stroke-width="1"/>
+    <circle r="22" fill="none" stroke="#30363d" stroke-width="1"/>
+    <line x1="-62" y1="0" x2="62" y2="0" stroke="#30363d" stroke-width="0.8"/>
+    <line x1="0" y1="-62" x2="0" y2="62" stroke="#30363d" stroke-width="0.8"/>
+    <g class="radarSpin">
+      <path d="M0,0 L62,0 A62,62 0 0,0 43.8,-43.8 Z" fill="url(#radarSweep)" opacity="0.55"/>
+      <line x1="0" y1="0" x2="62" y2="0" stroke="#ff003c" stroke-width="1.4"/>
+    </g>
+    <circle class="pulseDot" cx="18" cy="-14" r="2.2" fill="#00ff66"/>
+    <circle class="pulseDot" cx="-24" cy="20" r="1.8" fill="#ff003c"/>
+    <circle cx="0" cy="0" r="2.4" fill="#e6edf3"/>
+  </g>
+
+  <g transform="translate(222,150) scale(1.22)">
+    <g class="pawSqueeze">
+      <ellipse cx="0" cy="12" rx="17" ry="14" fill="#e6edf3"/>
+      <ellipse cx="0" cy="13" rx="7.5" ry="6.2" fill="#ff003c"/>
+      <g class="toeA"><ellipse cx="-13" cy="-8" rx="6.2" ry="7.4" fill="#e6edf3"/><ellipse cx="-13" cy="-7" rx="2.6" ry="3.1" fill="#ff003c"/></g>
+      <g class="toeB"><ellipse cx="-4.5" cy="-14" rx="6.2" ry="7.6" fill="#e6edf3"/><ellipse cx="-4.5" cy="-13" rx="2.6" ry="3.1" fill="#ff003c"/></g>
+      <g class="toeC"><ellipse cx="4.5" cy="-14" rx="6.2" ry="7.6" fill="#e6edf3"/><ellipse cx="4.5" cy="-13" rx="2.6" ry="3.1" fill="#ff003c"/></g>
+      <g class="toeD"><ellipse cx="13" cy="-8" rx="6.2" ry="7.4" fill="#e6edf3"/><ellipse cx="13" cy="-7" rx="2.6" ry="3.1" fill="#ff003c"/></g>
+    </g>
+  </g>
+
+  <g class="flicker" filter="url(#softGlow)">
+    <text class="mono glitchR" x="268" y="168" fill="#ff003c" font-size="86" font-weight="700" letter-spacing="16">RECT</text>
+    <text class="mono glitchC" x="268" y="168" fill="#39d0ff" font-size="86" font-weight="700" letter-spacing="16">RECT</text>
+    <text class="mono" x="268" y="168" fill="#e6edf3" font-size="86" font-weight="700" letter-spacing="16">RECT</text>
+  </g>
+
+  <text class="mono" x="268" y="196" fill="#8b949e" font-size="12" letter-spacing="2.4">APPSEC ENGINEER  /  OFFENSIVE SECURITY  /  REVERSE ENGINEERING</text>
+
+  <g clip-path="url(#subClip)">
+    <text class="mono" x="268" y="234" fill="#ff003c" font-size="15" letter-spacing="1.1">WEB // APPSEC // RCE // REVERSE ENGINEERING // EXPLOIT RESEARCH</text>
+  </g>
+  <rect class="subCaret" x="268" y="220" width="9" height="16" fill="#ff003c">
+    <animate attributeName="x" from="268" to="930" begin="1.15s" dur="2.6s" fill="freeze"/>
+    <animate attributeName="opacity" values="1;0;1" dur="0.9s" begin="3.75s" repeatCount="indefinite"/>
+  </rect>
+
+  <g stroke="#30363d" stroke-width="1">
+    <line x1="268" y1="252" x2="620" y2="252"/>
+    <line x1="268" y1="252" x2="268" y2="258"/>
+    <line x1="356" y1="252" x2="356" y2="256"/>
+    <line x1="444" y1="252" x2="444" y2="256"/>
+    <line x1="532" y1="252" x2="532" y2="256"/>
+    <line x1="620" y1="252" x2="620" y2="258"/>
+  </g>
+  <rect x="268" y="250" width="0" height="4" fill="#ff003c">
+    <animate attributeName="width" from="0" to="352" begin="3.8s" dur="1.1s" fill="freeze"/>
+  </rect>
+</svg>
